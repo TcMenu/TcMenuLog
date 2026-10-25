@@ -8,6 +8,10 @@
 
 #include "IoLogging.h"
 
+#ifdef BUILD_FOR_ESP32_IDF
+#include <esp_timer.h>
+#endif
+
 #ifdef IO_LOGGING_DEBUG
 
 unsigned int enabledLevels = IO_LOGGING_DEFAULT_LEVEL;
@@ -60,6 +64,18 @@ unsigned long millis() {
 
 unsigned long micros() {
     return to_us_since_boot(get_absolute_time());
+}
+#endif
+
+#ifdef BUILD_FOR_ESP32_IDF
+PrintfLogger LoggingPort;
+
+unsigned long millis() {
+    return static_cast<unsigned long>(esp_timer_get_time() / 1000);
+}
+
+unsigned long micros() {
+    return static_cast<unsigned long>(esp_timer_get_time());
 }
 #endif
 

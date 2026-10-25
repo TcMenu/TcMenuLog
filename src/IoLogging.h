@@ -54,6 +54,8 @@ enum SerLoggingLevel {
 #include "picoPrinter.h"
 #elif defined(BUILD_FOR_NATIVE_PLATFORM)
 #include "nativePrinter.h"
+#elif defined(BUILD_FOR_ESP32_IDF)
+#include "esp32IdfPrinter.h"
 #else
 // Arduino:
 // You can change the logging serial port by defining LoggingPort to your chosen serial port.
