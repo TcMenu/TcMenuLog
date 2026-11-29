@@ -107,6 +107,10 @@ StmCubeLogger LoggingPort;
 // micros typically needs a timer function.
 #endif
 
+#ifdef ZEPHYR_LOGGING_IS_ON
+ZephyrLogger LoggingPort;
+#endif
+
 #ifdef LOGGING_USES_STDOUT_NATIVE
 #include <chrono>
 

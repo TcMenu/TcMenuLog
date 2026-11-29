@@ -17,7 +17,7 @@
 
 #ifndef IOA_USE_ARDUINO
 
-#if defined(BUILD_FOR_NATIVE_PLATFORM)
+#if defined(BUILD_FOR_NATIVE_PLATFORM) || defined(BUILD_FOR_ZEPHYR_WEST)
 #include <stdio.h>
 inline char* itoa(int val, char* str, int base) {
     if (base == 12) {

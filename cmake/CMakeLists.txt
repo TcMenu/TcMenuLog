@@ -5,7 +5,11 @@ add_library(TcMenuLog
         ../src/TextUtilities.cpp
 )
 
-if (DEFINED BUILD_FOR_STM32CUBE)
+if (DEFINED BUILD_FOR_ZEPHYR_WEST)
+    target_compile_definitions(TcMenuLog
+            PUBLIC BUILD_FOR_ZEPHYR_WEST=1 IO_LOGGING_DEBUG=1 -D_DEFAULT_SOURCE
+    )
+elseif (DEFINED BUILD_FOR_STM32CUBE)
     target_compile_definitions(TcMenuLog
             PUBLIC BUILD_FOR_STM32CUBE_CMAKE=1 IO_LOGGING_DEBUG=1
     )
@@ -29,6 +33,9 @@ if(TARGET pico_stdlib AND TARGET pico_sync)
 elseif (TARGET stm32cubemx)
     message("Build is stm32cube adding stm32cubemx")
     target_link_libraries(TcMenuLog PUBLIC stm32cubemx)
+elseif (TARGET zephyr_interface)
+    message("Build is zephyr adding zephyr_interface")
+    target_link_libraries(TcMenuLog PUBLIC zephyr_interface)
 endif ()
 
 if (BUILD_NATIVE_TESTS)
