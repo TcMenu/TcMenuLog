@@ -35,7 +35,7 @@ elseif (TARGET stm32cubemx)
     target_link_libraries(TcMenuLog PUBLIC stm32cubemx)
 elseif (TARGET zephyr_interface)
     message("Build is zephyr adding zephyr_interface")
-    target_link_libraries(TcMenuLog PUBLIC zephyr_interface)
+    target_link_libraries(TcMenuLog PUBLIC zephyr_interface zephyr_generated_headers)
 endif ()
 
 if (BUILD_NATIVE_TESTS)
